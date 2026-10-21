@@ -1,2 +1,34 @@
-# Extens-o-Auto-Ready-Gamers-Club
-Extensão para navegador para aceitar o lobby e entrar automaticamente na partida
+# GC Auto Ready
+
+Extensão Manifest V3 para Chrome que confirma automaticamente o botão **Ready** e tenta entrar no servidor da partida em lobbies 5x5 da Gamers Club.
+
+## Recursos
+
+- Auto Ready pelo seletor confirmado `button[data-test="btn:ready"]`.
+- Auto Join pelo botão `button.EntryServerButton-sc-1ylcea4-4` com o texto exato “Entrar no servidor”.
+- Aguarda o botão ficar visível e habilitado.
+- Evita cliques repetidos na mesma etapa.
+- Histórico local de ações e configurações persistentes.
+- Não bloqueia nem acelera anúncios e não coleta credenciais ou cookies.
+
+## Instalação
+
+1. Abra `chrome://extensions` no Chrome.
+2. Ative **Modo do desenvolvedor**.
+3. Clique em **Carregar sem compactação**.
+4. Selecione a pasta deste repositório.
+5. Abra a Gamers Club, entre no lobby e ative **Automação** e **Auto Join** no popup.
+
+Depois de atualizar os arquivos, clique em **Atualizar** na página de extensões e recarregue a aba da Gamers Club.
+
+## Testes
+
+Com Node.js instalado, execute:
+
+```text
+node --test tests/content.test.js
+```
+
+O navegador pode exigir uma ação manual para abrir o CS2 por protocolo externo. Antes de usar em partidas reais, verifique as regras vigentes da Gamers Club e a autorização necessária para automações.
+
+Detalhes de instalação, validação e limitações estão em [LEIA-ME.md](LEIA-ME.md).

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>GC Auto Ready</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand-mark" aria-hidden="true"><span>GC</span><i></i></div>
+      <div class="brand-copy"><p class="eyebrow">ASSISTENTE DE LOBBY</p><h1>Auto Ready</h1></div>
+      <span id="power-indicator" class="power-indicator" aria-label="Automação pausada"></span>
+    </header>
+
+    <section class="panel controls" aria-label="Configurações da automação">
+      <label class="setting primary" for="active">
+        <span class="setting-copy"><strong>Automação</strong><small>Monitorar a aba da Gamers Club</small></span>
+        <input id="active" type="checkbox" role="switch">
+      </label>
+      <div class="divider"></div>
+      <label class="setting" for="ready">
+        <span class="setting-copy"><strong>Auto Ready</strong><small>Confirmar a partida encontrada</small></span>
+        <input id="ready" type="checkbox" role="switch">
+      </label>
+      <div class="divider"></div>
+      <label class="setting" for="join">
+        <span class="setting-copy"><strong>Auto Join</strong><small>Entrar quando o servidor liberar</small></span>
+        <input id="join" type="checkbox" role="switch" aria-describedby="join-note">
+      </label>
+      <p id="join-note" class="subnote">Só aciona o botão real “Entrar no servidor” quando estiver habilitado.</p>
+    </section>
+
+    <section class="status-card" aria-live="polite">
+      <div class="status-heading"><span class="pulse"></span><span>STATUS ATUAL</span></div>
+      <p id="status">Carregando estado…</p>
+      <small id="status-detail"></small>
+    </section>
+
+    <section class="history-section">
+      <div class="section-heading"><h2>Atividade recente</h2><button id="clear-history" type="button">Limpar</button></div>
+      <ol id="history" class="history"><li class="empty">Nenhuma ação registrada ainda.</li></ol>
+    </section>
+
+    <footer><span>Dados armazenados somente neste navegador</span><span id="version"></span></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
