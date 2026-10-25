@@ -1,4 +1,4 @@
-/* GC Auto Ready | execução local, limitada à Gamers Club. */
+/* TeyTey AutoReady | execução local, limitada à Gamers Club. */
 (() => {
   'use strict';
 
@@ -17,7 +17,7 @@
   let lastReported = '';
 
   const log = (message, details) => {
-    if (state.gcDebug) console.debug('[GC Auto Ready]', message, details || '');
+    if (state.gcDebug) console.debug('[TeyTey AutoReady]', message, details || '');
   };
 
   function saveEvent(event) {

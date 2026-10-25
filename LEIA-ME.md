@@ -1,4 +1,4 @@
-# GC Auto Ready 1.1.0
+# TeyTey AutoReady 1.2.0
 
 Extensão MV3 para Chrome que monitora lobbies da Gamers Club. O Auto Ready usa o seletor confirmado `button[data-test="btn:ready"]`. O Auto Join usa o botão real `button.EntryServerButton-sc-1ylcea4-4` e exige também o texto exato “Entrar no servidor”.
 

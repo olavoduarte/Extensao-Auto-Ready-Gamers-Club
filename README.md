@@ -1,6 +1,6 @@
-# GC Auto Ready
+# TeyTey AutoReady
 
-Extensão Manifest V3 para Chrome que confirma automaticamente o botão **Ready** e tenta entrar no servidor da partida em lobbies 5x5 da Gamers Club.
+Extensão Manifest V3 para Chrome que confirma automaticamente o botão **Ready** e tenta entrar no servidor da partida em lobbies 5x5 da Gamers Club. Versão 1.2.0.
 
 ## Recursos
 
