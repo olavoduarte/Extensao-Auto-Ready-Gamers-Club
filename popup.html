@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <title>TeyTey AutoReady</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <main>
     <header>
-      <div class="brand-mark" aria-hidden="true"><span>TT</span><i></i></div>
       <div class="brand-copy"><p class="eyebrow">ASSISTENTE DE LOBBY</p><h1>TeyTey AutoReady</h1></div>
       <span id="power-indicator" class="power-indicator" aria-label="Automação pausada"></span>
     </header>
 
+    <button id="activation-toggle" class="activation-button" type="button" aria-pressed="false">Ativar</button>
+
     <section class="panel controls" aria-label="Configurações da automação">
-      <label class="setting primary" for="active">
-        <span class="setting-copy"><strong>Automação</strong><small>Monitorar a aba da Gamers Club</small></span>
-        <input id="active" type="checkbox" role="switch">
-      </label>
-      <div class="divider"></div>
       <label class="setting" for="ready">
         <span class="setting-copy"><strong>Auto Ready</strong><small>Confirmar a partida encontrada</small></span>
         <input id="ready" type="checkbox" role="switch">
@@ -41,7 +37,7 @@
 
     <section class="history-section">
       <div class="section-heading"><h2>Atividade recente</h2><button id="clear-history" type="button">Limpar</button></div>
-      <ol id="history" class="history"><li class="empty">Nenhuma ação registrada ainda.</li></ol>
+      <ol id="history" class="history"><li class="empty"><span class="empty-icon" aria-hidden="true">◷</span><span>Nenhuma ação registrada ainda.</span></li></ol>
     </section>
 
     <footer><span>Dados armazenados somente neste navegador</span><span id="version"></span></footer>

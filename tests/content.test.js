@@ -159,7 +159,7 @@ test('não repete a tentativa de entrada enquanto o mesmo botão permanecer pres
 
 test('não repete o clique enquanto o Ready da mesma etapa permanece presente', async () => {
   const ready = makeButton();
-  const app = startContent({ settings: { gcActive: true }, ready });
+  const app = startContent({ settings: { gcActive: true, gcAutoReady: true }, ready });
   await app.settle();
   app.tick();
   await app.settle();
@@ -168,7 +168,7 @@ test('não repete o clique enquanto o Ready da mesma etapa permanece presente', 
 
 test('reativa o clique para uma nova etapa após o Ready desaparecer', async () => {
   const ready = makeButton();
-  const app = startContent({ settings: { gcActive: true }, ready });
+  const app = startContent({ settings: { gcActive: true, gcAutoReady: true }, ready });
   await app.settle();
   assert.equal(ready.clicks, 1);
   app.setReady(null);

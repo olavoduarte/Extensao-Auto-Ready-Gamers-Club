@@ -8,9 +8,16 @@ Extensão MV3 para Chrome que monitora lobbies da Gamers Club. O Auto Ready usa 
 2. Abra `chrome://extensions` no Chrome e ative **Modo do desenvolvedor**.
 3. Clique em **Carregar sem compactação** e selecione a pasta que contém `manifest.json`.
 4. Abra ou atualize uma aba da Gamers Club em um dos domínios configurados no `manifest.json`.
-5. Abra o popup, ligue **Automação** e mantenha **Auto Ready** ligado para confirmar o botão Ready.
+5. Abra o popup, clique em **Ativar** e ligue **Auto Ready** e/ou **Auto Join** conforme desejar.
 
-A extensão inicia pausada. As preferências e os últimos 50 eventos ficam salvos em `chrome.storage.local` neste navegador. O popup pode ser fechado; o monitoramento continua na aba habilitada.
+A extensão inicia pausada, com as duas funções desmarcadas. As preferências e os últimos 50 eventos ficam salvos em `chrome.storage.local` neste navegador. O popup pode ser fechado; o monitoramento continua na aba habilitada.
+
+## Controles
+
+- **Ativar** liga o monitoramento geral. Depois, escolha quais funções deseja usar.
+- **Desativar** pausa o monitoramento e desmarca Auto Ready e Auto Join.
+- Ligar Auto Ready ou Auto Join ativa também o monitoramento geral.
+- Desligar a última função ativa pausa o monitoramento geral.
 
 ## O que a versão faz
 

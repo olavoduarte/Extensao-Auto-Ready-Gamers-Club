@@ -2,19 +2,23 @@
 (() => {
   'use strict';
 
-  const DEFAULTS = { gcActive: false, gcAutoReady: true, gcAutoJoin: false, gcDebug: false };
+  const DEFAULTS = { gcActive: false, gcAutoReady: false, gcAutoJoin: false, gcDebug: false };
   const READY_SELECTOR = 'button[data-test="btn:ready"]';
   const JOIN_SELECTOR = 'button.EntryServerButton-sc-1ylcea4-4';
   const DEBOUNCE_MS = 180;
   const REARM_AFTER_ABSENT_MS = 2500;
+  const ENTRY_CONFIRM_ABSENT_MS = 4500;
   const state = { ...DEFAULTS };
   let scanTimer = 0;
   let readyConsumed = false;
   let readyMissingSince = 0;
   let joinConsumed = false;
   let joinMissingSince = 0;
+  let matchConfirmed = false;
+  let entryPending = false;
   let lastUrl = location.href;
   let lastReported = '';
+  let currentProgress = { status: 'Aguardando encontrar partida', detail: '' };
 
   const log = (message, details) => {
     if (state.gcDebug) console.debug('[TeyTey AutoReady]', message, details || '');
@@ -23,7 +27,7 @@
   function saveEvent(event) {
     chrome.storage.local.get({ gcHistory: [] }, ({ gcHistory }) => {
       const history = [{ ...event, time: new Date().toISOString(), url: location.href }, ...gcHistory].slice(0, 50);
-      chrome.storage.local.set({ gcHistory, gcLastEvent: history[0] });
+      chrome.storage.local.set({ gcHistory: history, gcLastEvent: history[0] });
     });
   }
 
@@ -31,8 +35,15 @@
     const key = `${status}\n${detail}`;
     if (key === lastReported) return;
     lastReported = key;
+    currentProgress = { status, detail };
     chrome.storage.local.set({ gcStatus: { status, detail, time: new Date().toISOString() } });
   }
+
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (message?.type === 'GC_AUTO_READY_GET_PROGRESS') {
+      sendResponse({ ...currentProgress, active: state.gcActive });
+    }
+  });
 
   function isVisibleAndEnabled(button) {
     if (!button?.isConnected || button.disabled || button.getAttribute('aria-disabled') === 'true') return false;
@@ -50,16 +61,24 @@
   function scan() {
     if (!document.body) return;
     if (location.href !== lastUrl) {
+      const wasEntering = entryPending;
       lastUrl = location.href;
       readyConsumed = false;
       readyMissingSince = 0;
       joinConsumed = false;
       joinMissingSince = 0;
-      report(state.gcActive ? 'Aguardando partida' : 'Automação desativada');
+      matchConfirmed = false;
+      entryPending = false;
+      report(state.gcActive ? 'Aguardando encontrar partida' : 'Automação desativada', wasEntering ? 'A página avançou após a tentativa de entrada; aguardando o próximo lobby.' : '');
       log('Navegação SPA detectada');
+    }
+    if (!state.gcActive) {
+      report('Automação desativada');
+      return;
     }
 
     const ready = document.querySelector(READY_SELECTOR);
+    const join = document.querySelector(JOIN_SELECTOR);
     if (!ready) {
       if (readyMissingSince === 0) readyMissingSince = Date.now();
       if (readyConsumed && Date.now() - readyMissingSince >= REARM_AFTER_ABSENT_MS) readyConsumed = false;
@@ -76,7 +95,8 @@
           readyConsumed = true;
           try {
             ready.click();
-            report('Confirmação enviada');
+            matchConfirmed = true;
+            report('Aguardando para entrar na partida', 'Ready confirmado; aguardando a Gamers Club liberar o botão de entrada.');
             saveEvent({ kind: 'ready', result: 'Clique enviado ao botão Ready' });
             log('Clique enviado ao seletor confirmado', READY_SELECTOR);
             return;
@@ -92,11 +112,24 @@
       }
     }
 
-    const join = document.querySelector(JOIN_SELECTOR);
     if (!join) {
       if (joinMissingSince === 0) joinMissingSince = Date.now();
-      if (joinConsumed && Date.now() - joinMissingSince >= REARM_AFTER_ABSENT_MS) joinConsumed = false;
-      if (state.gcActive && !ready) report('Aguardando partida');
+      if (entryPending && Date.now() - joinMissingSince >= ENTRY_CONFIRM_ABSENT_MS) {
+        entryPending = false;
+        matchConfirmed = false;
+        readyConsumed = false;
+        joinConsumed = false;
+        report('Aguardando encontrar partida', 'A página confirmou a saída da etapa de entrada; aguardando o próximo lobby.');
+        saveEvent({ kind: 'join-complete', result: 'Página avançou após a tentativa de entrada' });
+      } else if (entryPending) {
+        report('Tentando abrir CS2', 'Aguardando a página confirmar a entrada no servidor.');
+      } else if (matchConfirmed) {
+        report('Aguardando para entrar na partida', 'Ready confirmado; aguardando a liberação da entrada.');
+      } else if (ready) {
+        report('Partida encontrada; aguardando confirmação do Ready.');
+      } else if (state.gcActive) {
+        report('Aguardando encontrar partida');
+      }
       return;
     }
 
@@ -111,7 +144,7 @@
       return;
     }
     if (!state.gcAutoJoin) {
-      report('Entrada disponível; Auto Join desativado');
+      report('Aguardando para entrar na partida', 'Entrada disponível; ative o Auto Join para entrar automaticamente.');
       return;
     }
     if (joinConsumed) return;
@@ -121,9 +154,11 @@
     }
 
     joinConsumed = true;
+    entryPending = true;
+    matchConfirmed = true;
     try {
       join.click();
-      report('Tentando abrir CS2', 'Se o navegador não abrir o jogo, clique manualmente em “Entrar no servidor”.');
+      report('Tentando abrir CS2', 'Aguardando a página confirmar a entrada no servidor.');
       saveEvent({ kind: 'join', result: 'Tentativa automática de entrada enviada' });
       log('Clique enviado ao botão real de entrada', JOIN_SELECTOR);
     } catch (error) {
@@ -144,7 +179,7 @@
 
   chrome.storage.local.get(DEFAULTS, settings => {
     Object.assign(state, settings);
-    report(state.gcActive ? 'Aguardando partida' : 'Automação desativada');
+    report(state.gcActive ? 'Aguardando encontrar partida' : 'Automação desativada');
     scheduleScan();
   });
 
@@ -154,7 +189,7 @@
       if (changes[key]) state[key] = changes[key].newValue;
     }
     if (changes.gcActive?.newValue === false) report('Automação desativada');
-    else if (changes.gcActive?.newValue === true) report('Aguardando partida');
+    else if (changes.gcActive?.newValue === true) report('Aguardando encontrar partida');
     scheduleScan();
   });
 

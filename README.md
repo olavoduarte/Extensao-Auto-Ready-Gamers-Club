@@ -17,7 +17,9 @@ Extensão Manifest V3 para Chrome que confirma automaticamente o botão **Ready*
 2. Ative **Modo do desenvolvedor**.
 3. Clique em **Carregar sem compactação**.
 4. Selecione a pasta deste repositório.
-5. Abra a Gamers Club, entre no lobby e ative **Automação** e **Auto Join** no popup.
+5. Abra a Gamers Club e use o botão **Ativar**; depois ligue Auto Ready e/ou Auto Join.
+
+O botão **Desativar** pausa a extensão e desmarca as duas funções. Ligar qualquer uma das funções reativa o monitoramento; desligar a última função ativa pausa o monitoramento.
 
 Depois de atualizar os arquivos, clique em **Atualizar** na página de extensões e recarregue a aba da Gamers Club.
 

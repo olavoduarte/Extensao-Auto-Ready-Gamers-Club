@@ -3,7 +3,7 @@
   "name": "TeyTey AutoReady",
   "version": "1.2.0",
   "description": "Confirma automaticamente o Ready em lobbies 5x5 da Gamers Club.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "activeTab"],
   "action": {
     "default_title": "TeyTey AutoReady",
     "default_popup": "popup.html"
