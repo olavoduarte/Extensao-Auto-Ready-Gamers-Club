@@ -8,7 +8,10 @@ Extensão Manifest V3 para Chrome que confirma automaticamente o botão **Ready*
 - Auto Join pelo botão `button.EntryServerButton-sc-1ylcea4-4` com o texto exato “Entrar no servidor”.
 - Aguarda o botão ficar visível e habilitado.
 - Evita cliques repetidos na mesma etapa.
-- Histórico local de ações e configurações persistentes.
+- Acompanha lobby, Ready, veto de mapas, anúncio e liberação da entrada.
+- Monitora e automatiza somente a aba ativa da Gamers Club.
+- Histórico por ciclo, estado persistente e finalização manual da partida.
+- Depois do Auto Join, pede confirmação manual de entrada; o clique sozinho não é tratado como conexão ao CS2.
 - Não bloqueia nem acelera anúncios e não coleta credenciais ou cookies.
 
 ## Instalação
@@ -17,9 +20,9 @@ Extensão Manifest V3 para Chrome que confirma automaticamente o botão **Ready*
 2. Ative **Modo do desenvolvedor**.
 3. Clique em **Carregar sem compactação**.
 4. Selecione a pasta deste repositório.
-5. Abra a Gamers Club e use o botão **Ativar**; depois ligue Auto Ready e/ou Auto Join.
+5. Abra o popup e use **Ativar** para permitir cliques automáticos; depois ligue Auto Ready e/ou Auto Join. O acompanhamento de status da aba ativa funciona mesmo com os cliques automáticos desligados.
 
-O botão **Desativar** pausa a extensão e desmarca as duas funções. Ligar qualquer uma das funções reativa o monitoramento; desligar a última função ativa pausa o monitoramento.
+O botão **Desativar** pausa os cliques automáticos e desmarca as duas funções. O status continua acompanhando a aba ativa sem precisar atualizar a página.
 
 Depois de atualizar os arquivos, clique em **Atualizar** na página de extensões e recarregue a aba da Gamers Club.
 
@@ -28,9 +31,9 @@ Depois de atualizar os arquivos, clique em **Atualizar** na página de extensõe
 Com Node.js instalado, execute:
 
 ```text
-node --test tests/content.test.js
+node --test tests/*.test.js
 ```
 
 O navegador pode exigir uma ação manual para abrir o CS2 por protocolo externo. Antes de usar em partidas reais, verifique as regras vigentes da Gamers Club e a autorização necessária para automações.
 
-Detalhes de instalação, validação e limitações estão em [LEIA-ME.md](LEIA-ME.md).
+As fontes Space Grotesk e DM Sans estão incluídas localmente. Detalhes de instalação, validação e limitações estão em [LEIA-ME.md](LEIA-ME.md).

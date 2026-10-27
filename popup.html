@@ -10,11 +10,16 @@
 <body>
   <main>
     <header>
-      <div class="brand-copy"><p class="eyebrow">ASSISTENTE DE LOBBY</p><h1>TeyTey AutoReady</h1></div>
-      <span id="power-indicator" class="power-indicator" aria-label="Automação pausada"></span>
+      <div class="brand-copy">
+        <p class="eyebrow">ASSISTENTE DE LOBBY</p>
+        <h1>TeyTey AutoReady</h1>
+        <p class="tagline">Automatize sua partida na Gamers Club</p>
+      </div>
+      <div class="header-actions">
+        <div class="assistant-state"><span id="power-indicator" class="power-indicator" aria-hidden="true"></span><span id="assistant-label">Assistente inativo</span></div>
+        <button id="activation-toggle" class="activation-button" type="button" aria-pressed="false">Ativar</button>
+      </div>
     </header>
-
-    <button id="activation-toggle" class="activation-button" type="button" aria-pressed="false">Ativar</button>
 
     <section class="panel controls" aria-label="Configurações da automação">
       <label class="setting" for="ready">
@@ -29,15 +34,22 @@
       <p id="join-note" class="subnote">Só aciona o botão real “Entrar no servidor” quando estiver habilitado.</p>
     </section>
 
-    <section class="status-card" aria-live="polite">
-      <div class="status-heading"><span class="pulse"></span><span>STATUS ATUAL</span></div>
-      <p id="status">Carregando estado…</p>
-      <small id="status-detail"></small>
+    <section id="status-card" class="status-card" data-state="neutral" aria-live="polite">
+      <div class="status-heading"><span id="status-icon" class="status-icon" aria-hidden="true"></span><span>STATUS ATUAL</span></div>
+      <div class="status-body">
+        <div class="status-copy">
+          <p id="status">Carregando estado…</p>
+          <small id="status-detail"></small>
+        </div>
+        <div class="status-actions">
+          <button id="finish-cycle" class="status-action" type="button" hidden>Finalizei a partida</button>
+        </div>
+      </div>
     </section>
 
-    <section class="history-section">
+    <section class="panel history-section">
       <div class="section-heading"><h2>Atividade recente</h2><button id="clear-history" type="button">Limpar</button></div>
-      <ol id="history" class="history"><li class="empty"><span class="empty-icon" aria-hidden="true">◷</span><span>Nenhuma ação registrada ainda.</span></li></ol>
+      <ol id="history" class="history"><li class="empty"><span class="empty-icon" aria-hidden="true">◷</span><span>As ações do assistente aparecerão aqui.</span></li></ol>
     </section>
 
     <footer><span>Dados armazenados somente neste navegador</span><span id="version"></span></footer>
