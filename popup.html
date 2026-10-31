@@ -22,15 +22,21 @@
     </header>
 
     <section class="panel controls" aria-label="Configurações da automação">
-      <label class="setting" for="ready">
+      <div class="setting">
         <span class="setting-copy"><strong>Auto Ready</strong><small>Confirmar a partida encontrada</small></span>
-        <input id="ready" type="checkbox" role="switch">
-      </label>
+        <label class="switch">
+          <input id="ready" type="checkbox" role="switch" aria-label="Auto Ready">
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+      </div>
       <div class="divider"></div>
-      <label class="setting" for="join">
+      <div class="setting">
         <span class="setting-copy"><strong>Auto Join</strong><small>Entrar quando o servidor liberar</small></span>
-        <input id="join" type="checkbox" role="switch" aria-describedby="join-note">
-      </label>
+        <label class="switch">
+          <input id="join" type="checkbox" role="switch" aria-label="Auto Join" aria-describedby="join-note">
+          <span class="slider" aria-hidden="true"></span>
+        </label>
+      </div>
       <p id="join-note" class="subnote">Só aciona o botão real “Entrar no servidor” quando estiver habilitado.</p>
     </section>
 

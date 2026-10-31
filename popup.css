@@ -87,34 +87,45 @@ h1 {
 .setting strong { color: var(--ink); font-family: "Space Grotesk", "DM Sans", sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -.025em; }
 .setting small, .subnote { color: var(--muted); font-size: 10px; }
 .divider { height: 1px; background: var(--line); }
-input[role="switch"] {
-  appearance: none;
+.switch {
+  font-size: 13px;
   position: relative;
-  flex: 0 0 auto;
-  width: 42px;
-  height: 24px;
-  margin: 0;
-  border: 1px solid #c9ced8;
-  border-radius: 20px;
-  background: #d9dde5;
-  cursor: pointer;
-  transition: background .18s, border-color .18s, box-shadow .18s;
+  display: inline-block;
+  width: 3.5em;
+  height: 2em;
 }
-input[role="switch"]::after {
-  content: "";
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 4px #0F0C0B35;
-  transition: transform .18s;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgb(182, 182, 182);
+  transition: .4s;
+  border-radius: 10px;
 }
-input[role="switch"]:checked { border-color: var(--red); background: var(--red); }
-input[role="switch"]:checked::after { transform: translateX(18px); }
-input[role="switch"]:focus-visible, button:focus-visible { outline: 3px solid #D63D1A66; outline-offset: 2px; }
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 1.2em;
+  width: 1.2em;
+  border-radius: 4px;
+  left: 0.3em;
+  bottom: 0.4em;
+  transform: rotate(270deg);
+  background-color: rgb(255, 255, 255);
+  transition: .4s;
+}
+.switch input:checked + .slider { background-color: var(--red); }
+.switch input:focus + .slider { box-shadow: 0 0 1px var(--red); }
+.switch input:checked + .slider:before { transform: translateX(1.7em); }
+button:focus-visible { outline: 3px solid #D63D1A66; outline-offset: 2px; }
 .subnote { margin: 1px 0 0; line-height: 1.3; }
 
 .status-card {
