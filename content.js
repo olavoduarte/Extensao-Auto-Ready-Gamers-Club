@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const BUILD_TAG = '1.2.0-live-status-g';
+  const BUILD_TAG = '1.2.0-live-status-h';
   const INSTANCE_KEY = '__TEYTEY_AUTOREADY_CONTENT__';
   const existingInstance = globalThis[INSTANCE_KEY];
   if (existingInstance?.build === BUILD_TAG) {
@@ -171,7 +171,14 @@
     const adVideo = isMatchPage() && renderedAll('video').find(video =>
       video.closest?.('[class*="Player-"]') || video.closest?.('[data-test*="ad"]')
     );
-    const adIsActive = Boolean(adVideo && !adVideo.ended);
+    const adNotice = isMatchPage() && renderedAll('.Informations-sjlq9j-1').find(info => {
+      const title = info.querySelector('.Title-sjlq9j-2')?.textContent || '';
+      return /servidor e o chat serão liberados após o anúncio/i.test(title);
+    });
+    const adTimerText = adNotice?.querySelector('.Timer-sjlq9j-3')?.textContent?.trim() || '';
+    const adTimer = /^(\d{1,2}):(\d{2})$/.exec(adTimerText);
+    const adTimerFinished = Boolean(adTimer && Number(adTimer[1]) === 0 && Number(adTimer[2]) === 0);
+    const adIsActive = Boolean((adNotice && !adTimerFinished) || (adVideo && !adVideo.ended));
     const validJoin = join && String(join.innerText || join.textContent || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR') === 'entrar no servidor';
 
     // A tela de veto é uma evidência mais forte que um botão antigo de Join/Ready no DOM.
@@ -186,7 +193,10 @@
     if (adIsActive) {
       const firstAd = !cycle.adIdentified;
       cycle = { ...cycle, adIdentified: true, stage: 'advertisement' };
-      setStatus('Aguardando conclusão do anúncio', 'Aguarde o anúncio terminar. A extensão não interfere na reprodução.', 'progress', firstAd ? 'Tela de anúncio identificada' : '');
+      const detail = adNotice
+        ? `O servidor e o chat serão liberados após o anúncio. Tempo restante: ${adTimerText || 'aguardando'}.`
+        : 'Aguarde o anúncio terminar. A extensão não interfere na reprodução.';
+      setStatus('Aguardando conclusão do anúncio', detail, 'progress', firstAd ? 'Tela de anúncio identificada' : '');
       return;
     }
 
