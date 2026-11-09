@@ -17,13 +17,13 @@
       </div>
       <div class="header-actions">
         <div class="assistant-state"><span id="power-indicator" class="power-indicator" aria-hidden="true"></span><span id="assistant-label">Assistente inativo</span></div>
-        <button id="activation-toggle" class="activation-button" type="button" aria-pressed="false">Ativar</button>
+        <button id="activation-toggle" class="automation-toggle-button" type="button" aria-pressed="false">Ativar</button>
       </div>
     </header>
 
     <section class="panel controls" aria-label="Configurações da automação">
       <div class="setting">
-        <span class="setting-copy"><strong>Auto Ready</strong><small>Confirmar a partida encontrada</small></span>
+        <label class="setting-copy" for="ready"><strong>Auto Ready</strong><small>Confirmar a partida encontrada</small></label>
         <label class="switch">
           <input id="ready" type="checkbox" role="switch" aria-label="Auto Ready">
           <span class="slider" aria-hidden="true"></span>
@@ -31,7 +31,7 @@
       </div>
       <div class="divider"></div>
       <div class="setting">
-        <span class="setting-copy"><strong>Auto Join</strong><small>Entrar quando o servidor liberar</small></span>
+        <label class="setting-copy" for="join"><strong>Auto Join</strong><small>Entrar quando o servidor liberar</small></label>
         <label class="switch">
           <input id="join" type="checkbox" role="switch" aria-label="Auto Join" aria-describedby="join-note">
           <span class="slider" aria-hidden="true"></span>
