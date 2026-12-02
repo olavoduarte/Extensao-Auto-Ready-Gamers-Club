@@ -20,7 +20,7 @@ function makeElement({ disabled = false, label = '', selector = '', parent = fal
 const readyButton = options => makeElement({ label: 'Ready', selector: 'button[data-test="btn:ready"]', ...options });
 const joinButton = options => makeElement({ label: 'Entrar no servidor', selector: 'button.EntryServerButton-sc-1ylcea4-4', ...options });
 
-function startContent({ settings = {}, ready = null, join = null, maps = [], video = null, players = 0, activeTab = true, pathName } = {}) {
+function startContent({ settings = {}, ready = null, join = null, maps = [], video = null, players = 0, room = false, activeTab = true, pathName } = {}) {
   let intervalCallback;
   let currentReady = ready;
   let currentJoin = join;
@@ -36,6 +36,9 @@ function startContent({ settings = {}, ready = null, join = null, maps = [], vid
     body: {}, documentElement: {},
     addEventListener(type, callback) { if (type === 'click') clickListeners.push(callback); },
     querySelector(selector) {
+      if (selector === '.MyRoomHeader__title') return room ? makeElement({ label: 'Time JonyMelt' }) : null;
+      if (selector === '.MyRoomPlayers') return room ? makeElement() : null;
+      if (selector === '.Title-sjlq9j-2' || selector === '.Timer-sjlq9j-3') return null;
       if (selector === 'button[data-test="btn:ready"]') return currentReady;
       if (selector === 'button.EntryServerButton-sc-1ylcea4-4') return currentJoin;
       assert.fail(`Seletor não autorizado no teste: ${selector}`);
@@ -44,6 +47,7 @@ function startContent({ settings = {}, ready = null, join = null, maps = [], vid
       if (selector === '.player .LobbyPlayerHorizontal') return Array.from({ length: currentPlayers }, () => makeElement());
       if (selector === '[data-test^="div:mapCard:"]') return currentMaps;
       if (selector === 'video') return currentVideo ? [currentVideo] : [];
+      if (selector === '.Informations-sjlq9j-1') return [];
       assert.fail(`Seletor não autorizado no teste: ${selector}`);
     },
     elementFromPoint() { return null; }
@@ -111,6 +115,13 @@ test('identifica lobby pelo contexto e pelos elementos dos jogadores', async () 
   await app.settle();
   assert.equal(app.stored.gcCycle.lobbyIdentified, true);
   assert.equal(app.stored.gcHistory[0].result, 'Lobby identificado');
+});
+
+test('identifica o lobby pelo cabeçalho e pelo roster da sala atuais', async () => {
+  const app = startContent({ settings: { gcActive: true }, room: true });
+  await app.settle();
+  assert.equal(app.stored.gcCycle.lobbyIdentified, true);
+  assert.equal(app.stored.gcStatus.status, 'Lobby identificado');
 });
 
 test('volta a aguardar lobby quando os jogadores saem da página', async () => {

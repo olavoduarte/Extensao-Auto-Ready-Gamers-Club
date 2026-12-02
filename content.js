@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const BUILD_TAG = '1.2.0-live-status-h';
+  const BUILD_TAG = '1.2.0-live-status-i';
   const INSTANCE_KEY = '__TEYTEY_AUTOREADY_CONTENT__';
   const existingInstance = globalThis[INSTANCE_KEY];
   if (existingInstance?.build === BUILD_TAG) {
@@ -138,7 +138,11 @@
 
   function reportLobby() {
     const lobbyPlayers = document.querySelectorAll('.player .LobbyPlayerHorizontal');
-    const lobbyKnown = isLobbyPage() && lobbyPlayers.length > 0;
+    // Current Gamers Club lobby markup uses a room header and a MyRoomPlayers
+    // roster; LobbyPlayerHorizontal is absent in this layout.
+    const roomHeader = document.querySelector('.MyRoomHeader__title');
+    const roomRoster = document.querySelector('.MyRoomPlayers');
+    const lobbyKnown = isLobbyPage() && (lobbyPlayers.length > 0 || Boolean(roomHeader && roomRoster));
     if (lobbyKnown) {
       if (cycle.vetoIdentified || cycle.readyClicked || cycle.entryAvailable || cycle.entryClicked) return;
       const lobbyName = readLobbyName();

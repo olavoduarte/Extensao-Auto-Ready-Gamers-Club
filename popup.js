@@ -5,7 +5,7 @@ const DEFAULTS = {
   gcCycle: null, gcStatus: { status: 'Aguardando acessar a Gamers Club', detail: 'Abra a Gamers Club para iniciar o monitoramento.', tone: 'neutral' },
   gcHistory: []
 };
-const CONTENT_BUILD = '1.2.0-live-status-h';
+const CONTENT_BUILD = '1.2.0-live-status-i';
 const CONTENT_INSTANCE_KEY = '__TEYTEY_AUTOREADY_CONTENT__';
 const controls = {
   gcAutoReady: document.getElementById('ready'),
